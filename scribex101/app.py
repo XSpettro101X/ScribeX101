@@ -684,13 +684,13 @@ class MainWindow(QMainWindow):
         action(m, "add_terms", self.add_terms, "Ctrl+F10")
         action(m, "gl_add", self.add_to_glossary, "Ctrl+Shift+G")
         m.addSeparator()
-        action(m, "t_auto", self.fill_now, "F5")
+        self.fill_actions = [action(m, "t_auto", self.fill_now, "F5")]
         action(m, "t_online", lambda: self.online(True), "F12")
         m.addSeparator()
         action(m, "next_empty", self.next_empty, "Ctrl+G")
 
         m = menu("m_tools")
-        action(m, "t_auto", self.fill)
+        self.fill_actions.append(action(m, "t_auto", self.fill))
         action(m, "t_online", self.online)
         action(m, "t_import", self.import_file, "Ctrl+I|Ctrl+L")
         m.addSeparator()
@@ -715,6 +715,7 @@ class MainWindow(QMainWindow):
             self.addAction(x)
         for x in self.project_actions:
             x.setEnabled(False)
+        self.show_fill()
 
     # ---- window state
     def notify(self, text, ms=7000):
@@ -1773,6 +1774,11 @@ class MainWindow(QMainWindow):
         m.exec()
 
     # ---- tools
+    def show_fill(self):
+        """Auto-fill can be turned off: a hidden action also ignores its shortcut."""
+        for x in (self.tool_buttons[0], *self.fill_actions):
+            x.setVisible(self.option("fill", True))
+
     def fill(self, selected_only=False):
         self.commit_text()
         FillDialog(self, selected_only).exec()

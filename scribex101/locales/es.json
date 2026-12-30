@@ -289,6 +289,8 @@
  "bad_regex": "Esta expresión regular no es válida.",
  "identical_auto": "Traducir juntas las filas iguales",
  "identical_auto_tip": "Al traducir una fila, las filas sin traducir con el mismo original reciben el mismo texto.",
+ "fill_option": "Usar «Autorrellenar»",
+ "fill_option_tip": "Si lo desactivas, «Autorrellenar» desaparece de la barra y de los menús, F5 no hace nada y los asistentes tampoco pueden usarlo.",
  "restore_ask": "«{name}» se cerró con cambios sin guardar. ¿Restaurar la copia guardada automáticamente el {time}?",
  "ap_menu": "Aspecto…",
  "ap_title": "Aspecto",

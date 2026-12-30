@@ -289,6 +289,8 @@
  "bad_regex": "To wyrażenie regularne jest nieprawidłowe.",
  "identical_auto": "Tłumacz identyczne wiersze razem",
  "identical_auto_tip": "Gdy tłumaczysz wiersz, nieprzetłumaczone wiersze z tym samym oryginałem dostają ten sam tekst.",
+ "fill_option": "Używaj funkcji „Wypełnij sam”",
+ "fill_option_tip": "Po wyłączeniu „Wypełnij sam” znika z paska i menu, F5 nic nie robi, a asystenci też nie mogą z tego korzystać.",
  "restore_ask": "„{name}” zamknięto z niezapisanymi zmianami. Przywrócić kopię zapisaną automatycznie {time}?",
  "ap_menu": "Wygląd…",
  "ap_title": "Wygląd",

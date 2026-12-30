@@ -289,6 +289,8 @@
  "bad_regex": "Dieser reguläre Ausdruck ist ungültig.",
  "identical_auto": "Gleiche Zeilen zusammen übersetzen",
  "identical_auto_tip": "Wenn du eine Zeile übersetzt, bekommen nicht übersetzte Zeilen mit demselben Original denselben Text.",
+ "fill_option": "„Automatisch füllen“ verwenden",
+ "fill_option_tip": "Wenn es ausgeschaltet ist, verschwindet „Automatisch füllen“ aus der Leiste und den Menüs, F5 tut nichts und auch die Assistenten können es nicht verwenden.",
  "restore_ask": "„{name}“ wurde mit ungespeicherten Änderungen geschlossen. Die automatisch gespeicherte Kopie von {time} wiederherstellen?",
  "ap_menu": "Aussehen…",
  "ap_title": "Aussehen",

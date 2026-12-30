@@ -456,6 +456,8 @@ class Assistant(QObject):
                 "still_untranslated": still_empty}
 
     def do_fill_automatically(self, reply, on_failure, mod=None):
+        if not self.window.option("fill", True):
+            raise ValueError("The user turned Auto-fill off in File > Settings. Translate the rows with write_translations instead.")
         x = self.bring_to_front(mod)
         empty = [r for r in x.project.rows if not r.script and not r.translation]
         if not empty:

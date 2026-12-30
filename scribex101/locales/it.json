@@ -289,6 +289,8 @@
  "bad_regex": "Questa espressione regolare non è valida.",
  "identical_auto": "Traduci insieme le righe uguali",
  "identical_auto_tip": "Quando traduci una riga, le righe da tradurre con lo stesso originale ricevono lo stesso testo.",
+ "fill_option": "Usa «Riempi da solo»",
+ "fill_option_tip": "Se lo spegni, «Riempi da solo» sparisce dalla barra e dai menu, F5 non fa niente e nemmeno gli assistenti possono usarlo.",
  "restore_ask": "«{name}» è stato chiuso con modifiche non salvate. Ripristinare la copia salvata in automatico il {time}?",
  "ap_menu": "Aspetto…",
  "ap_title": "Aspetto",

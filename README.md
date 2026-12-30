@@ -4,6 +4,8 @@
 
 It reads and writes the files of both EET4 (ESP-ESM Translator) and xTranslator, so you can keep your old work and your databases.
 
+ScribeX101 is **not meant to replace EET4 or xTranslator**. They are the tools the community knows and trusts, and they still do things this program does not. ScribeX101 is a modern take on the same craft: the classic way of working, in one tidy window, with files that go back and forth between all three. Use it on its own or next to them.
+
 **[Download ScribeX101 for Windows](https://github.com/XSpettro101X/ScribeX101/releases/latest)**: take the `.zip` under *Assets*, extract it and open `ScribeX101.exe`. There is nothing to install.
 
 ![The ScribeX101 window with an invented sample mod](docs/img/bench-en.png)
@@ -163,7 +165,7 @@ The less common colours come from `.eet` files made with EET4 and are preserved.
 - your rules;
 - patterns learned from the mod.
 
-It can also accept texts that differ only in numbers ("Level 5 Guard" also works for "Level 8 Guard", with the right number), or only in capitals and final punctuation. Databases of other games are used only if you tick the option. Rows filled this way are never marked as validated.
+It can also accept texts that differ only in numbers ("Level 5 Guard" also works for "Level 8 Guard", with the right number), or only in capitals and final punctuation. Databases of other games are used only if you tick the option. Rows filled this way are never marked as validated. If you prefer to work without it, turn it off in **File › Settings**: the button, the menu entries and F5 are gone, and the assistants cannot use it either.
 
 **Glossary of the mod.** Decide once what something is called in this mod, and which names stay as they are: just leave the translation blank. Open it from **Tools › Glossary of this mod**, or select the term and press Ctrl+Shift+G. It comes first in suggestions and Auto-fill, DeepL respects it, and **Check** lists the rows that do not follow it. Each mod has its own, one for each pair of languages.
 
@@ -401,7 +403,7 @@ Colours that would make text hard to read are adjusted by the program.
 - No Oblivion or Morrowind mod built with ScribeX101 has been tried in the game, and their `.eet` files have not been opened in EET4.
 - Oblivion Remastered also keeps names outside the plugins, where ScribeX101 does not reach them.
 - In Morrowind, cell names, dialogue topic names and script texts cannot be translated: the game looks them up by name, and changing them would break doors, links and quests. The texts of choices and messages in dialogue results can be translated.
-- Morrowind turns topic names inside the dialogue into links. If a translation no longer contains the name of a topic of the same mod, the program tells you after building. It cannot check the topics of other mods or of the game.
+- Morrowind turns topic names inside the dialogue into links. If a translation no longer contains the name of a topic, the program tells you after building. It knows the topics of the mod and those of its master files, such as `Morrowind.esm`, when they are in the same folder.
 - The original Morrowind engine has room for 31 characters in a name and 512 in a line of dialogue. Longer texts are written and listed; faction ranks over 31 are refused. OpenMW has no such limits, so its own files are not checked for length.
 - Mods made for OpenMW often keep the texts of their windows and messages in `l10n` folders, in `.yaml` files. ScribeX101 does not open them.
 - xTranslator does not support Oblivion or Morrowind: an `.sst` of these games is only useful in ScribeX101. For EET4, use the `.eet`.

@@ -195,7 +195,7 @@ class Tes3Plugin:
         return "Meshes : " + mesh if mesh else ""
 
     def _topics(self):
-        """Names of the topics of this file, casefolded, and the length in words of the longest."""
+        """Names of the topics of this file, casefolded."""
         names, pos, b = set(), 0, self.buf
         while pos + HEADER <= len(b):
             if b[pos:pos + 4] == b"DIAL":
@@ -204,6 +204,16 @@ class Tes3Plugin:
                     names.add(self._id_text(first.get("NAME", b"")).casefold())
             pos += HEADER + struct.unpack_from("<I", b, pos + 4)[0]
         names.discard("")
+        return names
+
+    def _linked_topics(self):
+        """Topics of this file and of the masters found next to it, and the length in words of the longest."""
+        names = self._topics()
+        for m in self.masters:
+            try:
+                names |= Tes3Plugin(os.path.join(os.path.dirname(self.path), os.path.basename(m)), self._ids.languages)._topics()
+            except (OSError, ValueError, struct.error):
+                pass  # missing or damaged: its links are not checked
         return names, max((len(_WORD.findall(n)) for n in names), default=0)
 
     def build(self, rows, progress=None):
@@ -213,7 +223,7 @@ class Tes3Plugin:
         for r in rows:
             if not r.script:
                 by_record.setdefault(r.fid, {}).setdefault((r.rec_type, r.field), []).append(r)
-        topics, longest = self._topics() if any(r.rec_type == "INFO" and r.field == "NAME" for r in rows) else (set(), 0)
+        topics, longest = self._linked_topics() if any(r.rec_type == "INFO" and r.field == "NAME" for r in rows) else (set(), 0)
         errors, used, changed, b = [], set(), set(), self.buf
         out, copied = [], 0
         for pos, size, rec_type, subs, name, fid, _, kind in self._records():

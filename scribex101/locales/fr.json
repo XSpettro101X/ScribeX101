@@ -289,6 +289,8 @@
  "bad_regex": "Cette expression régulière n'est pas valide.",
  "identical_auto": "Traduire ensemble les lignes identiques",
  "identical_auto_tip": "Quand vous traduisez une ligne, les lignes non traduites ayant le même original reçoivent le même texte.",
+ "fill_option": "Utiliser « Remplissage auto »",
+ "fill_option_tip": "Désactivé, « Remplissage auto » disparaît de la barre et des menus, F5 ne fait rien et les assistants ne peuvent pas l'utiliser non plus.",
  "restore_ask": "« {name} » a été fermé avec des modifications non enregistrées. Restaurer la copie enregistrée automatiquement le {time} ?",
  "ap_menu": "Apparence…",
  "ap_title": "Apparence",

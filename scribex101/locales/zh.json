@@ -289,6 +289,8 @@
  "bad_regex": "此正则表达式无效。",
  "identical_auto": "一起翻译相同的行",
  "identical_auto_tip": "翻译一行时，原文相同的未翻译行会得到同样的译文。",
+ "fill_option": "使用“自动填充”",
+ "fill_option_tip": "关闭后，“自动填充”会从工具栏和菜单中消失，F5 不起作用，助手也无法使用它。",
  "restore_ask": "“{name}”关闭时有未保存的修改。要恢复 {time} 自动保存的副本吗？",
  "ap_menu": "外观…",
  "ap_title": "外观",

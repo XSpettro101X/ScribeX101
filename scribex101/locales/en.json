@@ -289,6 +289,8 @@
  "bad_regex": "This regular expression is not valid.",
  "identical_auto": "Translate identical rows together",
  "identical_auto_tip": "When you translate a row, untranslated rows with the same original receive the same text.",
+ "fill_option": "Use Auto-fill",
+ "fill_option_tip": "When it is off, Auto-fill disappears from the toolbar and the menus, F5 does nothing, and the assistants cannot use it either.",
  "restore_ask": "“{name}” was closed with unsaved changes. Restore the copy saved automatically at {time}?",
  "ap_menu": "Appearance…",
  "ap_title": "Appearance",
