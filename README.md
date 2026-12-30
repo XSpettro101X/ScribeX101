@@ -39,7 +39,7 @@ ScribeX101 is **not meant to replace EET4 or xTranslator**. They are the tools t
 
 ## What it can do
 
-- Opens plugins (`.esp`, `.esm`, `.esl`, and `.omwaddon` and `.omwgame` of OpenMW), translations (`.eet`, `.sst`), MCM menus and FOMOD installers.
+- Opens plugins (`.esp`, `.esm`, `.esl`, and `.omwaddon` and `.omwgame` of OpenMW), translations (`.eet`, `.sst`), MCM menus, FOMOD installers and the `.yaml` texts of OpenMW mods.
 - Keeps up to **10 mods open** in tabs.
 - Saves your work as `.eet` or `.sst`, and exports to `.csv` and to the XML of xTranslator and EET4.
 - **Builds the translated mod**, then reads it back to check that every text is in place. The original is never overwritten.
@@ -78,11 +78,13 @@ ScribeX101 is **not meant to replace EET4 or xTranslator**. They are the tools t
 | `.xml` exported by xTranslator or EET4 | | ✓ | | ✓ |
 | MCM `.txt` and `config.json` | ✓ | ✓ (Build mod) | | |
 | FOMOD `ModuleConfig.xml` and `info.xml` | ✓ | ✓ (Build mod) | | |
+| OpenMW `l10n/<mod>/en.yaml` | ✓ | ✓ (Build mod) | | |
 | `.strings` `.dlstrings` `.ilstrings` | read with their plugin | ✓ (Build mod) | | |
 
 - **Localized plugins** keep their texts in separate `.strings` files. The program reads them from the `Strings` folder or from a `.ba2` or `.bsa` archive next to the plugin, and writes new ones in your language.
 - **MCM**: codes that start with `$` are kept, and only the text shown to the player is translated. The encoding of the file is preserved.
 - **FOMOD**: the names of steps, groups and options are read too, besides descriptions. Paths and flags are left alone.
+- **OpenMW `.yaml`**: Build mod writes the file with the name of your language, such as `it.yaml`: put it next to `en.yaml`, in the same `l10n` folder. Values in braces, such as `{name}`, must stay as they are; comments and the rest of the file are kept.
 
 ## Installation
 
@@ -255,7 +257,7 @@ Some languages may need a mod that adds their fonts to the game.
 | `.xml` for EET4 | import into EET4 | translated rows only; xTranslator reads it too, as partial rows |
 | `.csv` | use a spreadsheet | exports the rows shown |
 
-**Ctrl+S** asks whether to save as `.eet` or `.sst`. Tick **Save like this for the rest of the session** and it stops asking until you close the program. MCM and FOMOD files are always saved as `.eet`.
+**Ctrl+S** asks whether to save as `.eet` or `.sst`. Tick **Save like this for the rest of the session** and it stops asking until you close the program. MCM, FOMOD and `.yaml` files are always saved as `.eet`.
 
 The first time you save, ScribeX101 creates a folder for the mod and offers it from then on. You can always choose another place, and a translation you opened from elsewhere is still saved where it was.
 
@@ -400,15 +402,14 @@ Colours that would make text hard to read are adjusted by the program.
 
 ## Known limits
 
-- No Oblivion or Morrowind mod built with ScribeX101 has been tried in the game, and their `.eet` files have not been opened in EET4.
+- No Oblivion or Morrowind mod built with ScribeX101 has been tried in the game.
 - Oblivion Remastered also keeps names outside the plugins, where ScribeX101 does not reach them.
 - In Morrowind, cell names, dialogue topic names and script texts cannot be translated: the game looks them up by name, and changing them would break doors, links and quests. The texts of choices and messages in dialogue results can be translated.
 - Morrowind turns topic names inside the dialogue into links. If a translation no longer contains the name of a topic, the program tells you after building. It knows the topics of the mod and those of its master files, such as `Morrowind.esm`, when they are in the same folder.
 - The original Morrowind engine has room for 31 characters in a name and 512 in a line of dialogue. Longer texts are written and listed; faction ranks over 31 are refused. OpenMW has no such limits, so its own files are not checked for length.
-- Mods made for OpenMW often keep the texts of their windows and messages in `l10n` folders, in `.yaml` files. ScribeX101 does not open them.
 - xTranslator does not support Oblivion or Morrowind: an `.sst` of these games is only useful in ScribeX101. For EET4, use the `.eet`.
-- Fallout 76 support has not been tried on a real mod: the program warns you before building.
-- Reading texts from Skyrim `.bsa` archives and from `.ba2` archives compressed with LZ4 has been checked only on sample archives, not on those of the games.
+- Fallout 76 support has not been tried on a real plugin: the mods we found for this game are `.ba2` archives without one. The program warns you before building.
+- Reading archives compressed with LZ4 (some `.bsa` of Skyrim Special Edition and `.ba2` of Starfield) has been checked only on sample archives. Uncompressed ones have been read from real mods of both games.
 - In New Vegas, a script text can be written only if it is found in the compiled script. The others are reported.
 - The program checks the files it writes, not how they behave in the game.
 

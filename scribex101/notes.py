@@ -10,11 +10,14 @@ import zlib
 from .eet import write_safely
 from .language import MOD_LANGUAGES
 from .tes3_ids import is_synthetic
+from .text_files import L10N_SUFFIX
 
 _GENERIC = ("config", "settings", "keybinds", "moduleconfig", "info")  # MCM and FOMOD: the mod name is in the folder
 
 
 def _base_name(p):
+    if p.plugin and hasattr(p.plugin, "base_name"):
+        return p.plugin.base_name
     base, ext = os.path.splitext(p.plugin.name if p.plugin else p.name)
     if not p.plugin:
         base = re.sub(r"_[0-9a-f]{8}$" if ext.lower() == ".eet" else r"_[a-z]+_[a-z]+$" if ext.lower() == ".sst" else r"$^", "", base,
@@ -29,6 +32,8 @@ def path(folder, kind, p):
 def mod_name(p):
     """Folder name of a mod: "Mod.esp" and "Mod_en.txt" share it."""
     base = _base_name(p)
+    if base.endswith(L10N_SUFFIX):
+        return base[:-len(L10N_SUFFIX)].rstrip(" .") or "mod"
     if p.plugin and base.lower() in _GENERIC:
         d = os.path.dirname(os.path.abspath(p.plugin.path))
         if os.path.basename(d).lower() == "fomod":

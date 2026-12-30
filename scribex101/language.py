@@ -20,6 +20,8 @@ MOD_LANGUAGES = {
     "el": ("Ελληνικά", "cp1253", "greek"), "th": ("ไทย", "utf-8", "thai"), "sv": ("Svenska", "cp1252", "swedish"),
     "da": ("Dansk", "cp1252", "danish"), "no": ("Norsk", "cp1252", "norwegian"), "fi": ("Suomi", "cp1252", "finnish"),
 }
+# names of the OpenMW localisation files, where they differ from the code
+LOCALES = {"esmx": "es_MX", "ptbr": "pt_BR", "zhhans": "zh_CN", "zhhant": "zh_TW"}
 _texts = {}
 current = "en"
 

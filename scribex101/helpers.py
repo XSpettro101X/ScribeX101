@@ -6,8 +6,9 @@ from difflib import SequenceMatcher
 
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
 # %Name and the like are the dialogue variables of Morrowind; after a digit the sign is a percentage.
+# {name} is a value of the OpenMW messages; after a word, as in "one{lab}", it is a plural form.
 # between < > only what has no spaces, or has a "=", is a code: <mag>, <Alias=Player>, <font color='#fff'>; not <beeps loudly>
-PLACEHOLDER = re.compile(r"</?[^<>\s]+/?>|<[^<>]*=[^<>]*>|&[-\w]+;|\[pagebreak\]|%\d*\.?\d*[sdif]\b|\{\d*\}|"
+PLACEHOLDER = re.compile(r"</?[^<>\s]+/?>|<[^<>]*=[^<>]*>|&[-\w]+;|\[pagebreak\]|%\d*\.?\d*[sdif]\b|\{\d*\}|(?<!\w)\{[a-z_]\w*\}|"
                          r"(?<![\d.,])%(?:PC(?:Name|Race|Class|Rank|CrimeLevel)|NextPCRank|Name|Race|Class|Faction|Rank|Cell)\b", re.I)
 _EDGE = ".,;:!?… \t\r\n。！？、"
 _VAR = re.compile(r"%VAR\d*%|\{x\d*\}", re.I)

@@ -1,4 +1,5 @@
-"""Mod text files translated like a plugin: MCM menus (.txt, config.json) and FOMOD installers (.xml).
+"""Mod text files translated like a plugin: MCM menus (.txt, config.json), FOMOD installers (.xml)
+and OpenMW localisation files (.yaml).
 
 They behave like `Plugin`: same rows, same build. Only texts are rewritten, the rest is kept byte for byte.
 """
@@ -9,11 +10,13 @@ import re
 import zlib
 from xml.sax.saxutils import escape, unescape
 
+from . import yaml_texts
 from .games import Game
-from .language import MOD_LANGUAGES, T
+from .language import LOCALES, MOD_LANGUAGES, T
 from .row import EMPTY, Row, hash_edid
 
-TEXT_EXTENSIONS = (".txt", ".xml", ".json")
+TEXT_EXTENSIONS = (".txt", ".xml", ".json", ".yaml")
+_LOCALE = re.compile(r"[a-z]{2,3}(?:[_-][A-Za-z]{2,4})*")
 _MCM = re.compile(r"^(\$[^\t\r\n]+)(\t+)([^\r\n]*)", re.M)
 _ENT = {"&quot;": '"', "&apos;": "'", "&#10;": "\n", "&#xA;": "\n", "&#13;": "\r"}
 _XML = re.compile(r"(?P<skip><!--.*?-->)|<(?P<tag>installStep|group|plugin)\b[^>]*?\sname\s*=\s*(?P<q>[\"'])(?P<attr>.*?)(?P=q)"
@@ -26,6 +29,9 @@ _JSON = re.compile(r'"(?P<k>displayName|pageDisplayName|text|help)"\s*:\s*(?P<v>
 
 def _json(s):
     return json.dumps(s, ensure_ascii=False)[1:-1]
+
+
+L10N_SUFFIX = "_l10n"
 
 
 class TextFile:
@@ -47,14 +53,23 @@ class TextFile:
             self.encoding = "cp1252"
             self.text = b.decode("cp1252", "replace")
         self.mcm, self.menu = path.lower().endswith(".txt"), path.lower().endswith(".json")
-        x = not self.mcm and not self.menu
-        self.game = Game("fomod" if x else "mcm", "FOMOD" if x else "MCM", {}, True, "Fomod" if x else "MCM", False, tuple(languages))
+        self.l10n = path.lower().endswith(".yaml")
+        if self.l10n and self.encoding == "cp1252":
+            self.encoding = "utf-8"  # the only one OpenMW reads
+        self.base_name = os.path.splitext(self.name)[0]
+        if self.l10n:  # every mod has an "en.yaml": the folder tells them apart
+            context = os.path.basename(os.path.dirname(self.path)) if _LOCALE.fullmatch(self.base_name) else self.base_name
+            self.base_name = (context or self.base_name) + L10N_SUFFIX
+        x = not self.mcm and not self.menu and not self.l10n
+        self.game = Game("fomod" if x else "mcm", "FOMOD" if x else "L10N" if self.l10n else "MCM", {}, True, "Fomod" if x else "MCM", False, tuple(languages))
         self._pieces = self._find()
         if not self._pieces:
             raise ValueError(T("e_notexts", name=self.name))
 
     def _find(self):
         """[(start, end, name, text, write)]"""
+        if self.l10n:
+            return yaml_texts.find(self.text)
         out = []
         if self.mcm:
             for m in _MCM.finditer(self.text):
@@ -113,8 +128,10 @@ class TextFile:
         return res
 
     def translated_name(self):
-        """"Mod_en.txt" -> "Mod_it.txt": the game picks the file by the language in its name. A FOMOD keeps its own."""
+        """"Mod_en.txt" -> "Mod_it.txt": the game picks the file by the language in its name. "en.yaml" -> "it.yaml". A FOMOD keeps its own."""
         base, ext = os.path.splitext(self.name)
+        if self.l10n:
+            return (LOCALES.get(self.game.languages[1], self.game.languages[1]) if _LOCALE.fullmatch(base) else base) + ext
         source, target = (MOD_LANGUAGES[l] for l in self.game.languages)
         for old, new in ((source[2], target[2]), (self.game.languages[0], self.game.languages[1])):
             if self.mcm and base.lower().endswith("_" + old):

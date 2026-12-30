@@ -189,7 +189,7 @@ class Project:
     def suggested_name(self, ext):
         """For .eet, the EET4 name: plugin plus CRC."""
         if ext == ".eet" and self.plugin:
-            return "%s_%08X.eet" % (os.path.splitext(self.plugin.name)[0], self.plugin.crc)
+            return "%s_%08X.eet" % (getattr(self.plugin, "base_name", None) or os.path.splitext(self.plugin.name)[0], self.plugin.crc)
         base = os.path.splitext(self.plugin.name if self.plugin else self.name)[0]
         known = set(MOD_LANGUAGES) | {v[2] for v in MOD_LANGUAGES.values()} | {"cn"}
         if ext == ".sst" and not (base.count("_") > 1 and set(base.lower().rsplit("_", 2)[1:]) <= known):
