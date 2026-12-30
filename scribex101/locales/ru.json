@@ -14,7 +14,7 @@
  "recent": "Недавние",
  "recent_title": "Недавно открытые",
  "home_title": "Откройте перевод или мод",
- "home_text": "Перетащите файл сюда или выберите его на компьютере. Моды: .esp, .esm, .esl, .txt/.json меню MCM, .xml установщиков FOMOD, .yaml OpenMW. Переводы: .eet, .sst.",
+ "home_text": "Перетащите файл сюда или выберите его на компьютере. Моды: .esp, .esm, .esl, .txt/.json меню MCM, .xml установщиков FOMOD, .yaml OpenMW, .json MagicLoader. Переводы: .eet, .sst.",
  "undo": "Отменить",
  "redo": "Повторить",
  "save": "Сохранить",

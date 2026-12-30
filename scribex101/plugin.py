@@ -1,5 +1,6 @@
 """Reads the texts of a plugin and builds it with the translations. Whatever is not text is kept byte for byte."""
 import os
+import re
 import struct
 import zlib
 
@@ -92,6 +93,10 @@ def record_texts(rec_type, subs, game):
             response if rec_type == "INFO" and t == "NAM1" and response else non_empty if rec_type == "INNR" else i + 1
         out.append((k, t, occ, i))
     return out
+
+
+# Oblivion Remastered: the text is in a string table, under this key
+STRING_KEY = re.compile(r"LOC_[A-Z]{2}_\S+")
 
 
 class Plugin:
@@ -195,7 +200,7 @@ class Plugin:
                 if rec_type == "NPC_":
                     acbs = next((x for t, x, _ in subs if t == "ACBS"), b"\0" * 4)
                     cat = 2 if acbs[0] & 1 else 1
-                out.append(Row(rec_type, fid, shown_edid, field, occ, text, "", SCRIPT if script else EMPTY, i,
+                out.append(Row(rec_type, fid, shown_edid, field, occ, text, "", SCRIPT if script or g.id == "oblivion" and STRING_KEY.fullmatch(text) else EMPTY, i,
                                max_idx[field], table, sid, h, note, cat))
         return out
 

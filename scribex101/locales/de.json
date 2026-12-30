@@ -14,7 +14,7 @@
  "recent": "Zuletzt verwendet",
  "recent_title": "Zuletzt geöffnet",
  "home_title": "Übersetzung oder Mod öffnen",
- "home_text": "Datei hierher ziehen oder vom Computer auswählen. Mods: .esp, .esm, .esl, .txt/.json der MCM-Menüs, .xml der FOMOD-Installer, .yaml von OpenMW. Übersetzungen: .eet, .sst.",
+ "home_text": "Datei hierher ziehen oder vom Computer auswählen. Mods: .esp, .esm, .esl, .txt/.json der MCM-Menüs, .xml der FOMOD-Installer, .yaml von OpenMW, .json von MagicLoader. Übersetzungen: .eet, .sst.",
  "undo": "Rückgängig",
  "redo": "Wiederholen",
  "save": "Speichern",

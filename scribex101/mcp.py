@@ -62,7 +62,7 @@ TOOLS = [
        "unsaved changes, and the databases of official terms. Starts the program if it is closed.", read_only=True),
     _t("open_mod", "Open a mod", "Use this when the user names a mod that status does not list as open. Give name, as the user said "
        "it: it is searched among recent files, their folders and the downloads. Give path only if the user wrote one. Opens a plugin, "
-       "an .eet or .sst translation, or an MCM, FOMOD or OpenMW .yaml file in its own tab, at most 10. With several matches it opens none and lists them.",
+       "an .eet or .sst translation, or an MCM, FOMOD, OpenMW .yaml or MagicLoader .json file in its own tab, at most 10. With several matches it opens none and lists them.",
        {"name": {"type": "string", "minLength": 2, "description": "Name of the mod as the user said it."},
         "path": {"type": "string", "description": "Full path of the file."}}, idempotent=True),
     _t("list_rows", "List rows", "Use this to read the texts of a mod, a page at a time. Each row has its number, record type, "

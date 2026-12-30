@@ -14,7 +14,7 @@
  "recent": "最近",
  "recent_title": "最近打开",
  "home_title": "打开翻译文件或模组",
- "home_text": "把文件拖到这里，或从电脑中选择。模组：.esp、.esm、.esl、MCM 菜单的 .txt/.json、FOMOD 安装器的 .xml、OpenMW 的 .yaml。译文：.eet、.sst。",
+ "home_text": "把文件拖到这里，或从电脑中选择。模组：.esp、.esm、.esl、MCM 菜单的 .txt/.json、FOMOD 安装器的 .xml、OpenMW 的 .yaml、MagicLoader 的 .json。译文：.eet、.sst。",
  "undo": "撤销",
  "redo": "重做",
  "save": "保存",

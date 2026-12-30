@@ -14,7 +14,7 @@
  "recent": "最近使ったファイル",
  "recent_title": "最近開いたファイル",
  "home_title": "翻訳ファイルまたは Mod を開く",
- "home_text": "ここにファイルをドロップするか、パソコンから選んでください。Mod：.esp、.esm、.esl、MCM メニューの .txt/.json、FOMOD インストーラーの .xml、OpenMW の .yaml。翻訳：.eet、.sst。",
+ "home_text": "ここにファイルをドロップするか、パソコンから選んでください。Mod：.esp、.esm、.esl、MCM メニューの .txt/.json、FOMOD インストーラーの .xml、OpenMW の .yaml、MagicLoader の .json。翻訳：.eet、.sst。",
  "undo": "元に戻す",
  "redo": "やり直し",
  "save": "保存",

@@ -14,7 +14,7 @@
  "recent": "Ostatnie",
  "recent_title": "Ostatnio otwarte",
  "home_title": "Otwórz tłumaczenie lub moda",
- "home_text": "Upuść tu plik albo wybierz go z komputera. Mody: .esp, .esm, .esl, .txt/.json menu MCM, .xml instalatorów FOMOD, .yaml OpenMW. Tłumaczenia: .eet, .sst.",
+ "home_text": "Upuść tu plik albo wybierz go z komputera. Mody: .esp, .esm, .esl, .txt/.json menu MCM, .xml instalatorów FOMOD, .yaml OpenMW, .json MagicLoader. Tłumaczenia: .eet, .sst.",
  "undo": "Cofnij",
  "redo": "Ponów",
  "save": "Zapisz",

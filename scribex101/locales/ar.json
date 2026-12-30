@@ -14,7 +14,7 @@
  "recent": "الأخيرة",
  "recent_title": "فُتحت مؤخرًا",
  "home_title": "افتح ترجمة أو مودًا",
- "home_text": "أفلت ملفًا هنا أو اختره من حاسوبك. المودات: ‎.esp و ‎.esm و ‎.esl، وملفات ‎.txt/.json لقوائم MCM، وملفات ‎.xml لمثبّتات FOMOD، وملفات ‎.yaml لـ OpenMW. الترجمات: ‎.eet و ‎.sst.",
+ "home_text": "أفلت ملفًا هنا أو اختره من حاسوبك. المودات: ‎.esp و ‎.esm و ‎.esl، وملفات ‎.txt/.json لقوائم MCM، وملفات ‎.xml لمثبّتات FOMOD، وملفات ‎.yaml لـ OpenMW، وملفات ‎.json لـ MagicLoader. الترجمات: ‎.eet و ‎.sst.",
  "undo": "تراجع",
  "redo": "إعادة",
  "save": "حفظ",

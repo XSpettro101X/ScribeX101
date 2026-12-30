@@ -14,7 +14,7 @@
  "recent": "Recientes",
  "recent_title": "Abiertos recientemente",
  "home_title": "Abre una traducción o un mod",
- "home_text": "Arrastra un archivo aquí o elígelo en tu ordenador. Mods: .esp, .esm, .esl, .txt/.json de menús MCM, .xml de instaladores FOMOD, .yaml de OpenMW. Traducciones: .eet, .sst.",
+ "home_text": "Arrastra un archivo aquí o elígelo en tu ordenador. Mods: .esp, .esm, .esl, .txt/.json de menús MCM, .xml de instaladores FOMOD, .yaml de OpenMW, .json de MagicLoader. Traducciones: .eet, .sst.",
  "undo": "Deshacer",
  "redo": "Rehacer",
  "save": "Guardar",
