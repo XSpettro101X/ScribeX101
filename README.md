@@ -427,6 +427,7 @@ python run.py
 | Folder | Content |
 |---|---|
 | `scribex101/` | the program; interface texts are in `locales/`, one file per language |
+| `tools/build.ps1` | builds `dist\ScribeX101.exe` with PyInstaller; GitHub runs it for every release |
 | `docs/` | pictures |
 | `licenses/` | licences of the components it uses |
 
