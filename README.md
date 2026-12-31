@@ -35,6 +35,7 @@ ScribeX101 is **not meant to replace EET4 or xTranslator**. They are the tools t
 - [Your data and privacy](#your-data-and-privacy)
 - [Known limits](#known-limits)
 - [For developers](#for-developers)
+- [Useful links](#useful-links)
 - [Licence and credits](#licence-and-credits)
 
 ## What it can do
@@ -438,6 +439,14 @@ python run.py
 - The `SCRIBEX101_DATA` variable moves the data folder, so you can work on the code without touching your own data.
 - A new interface text must be added to all 11 languages.
 - Do not add Bethesda texts, databases or other people's mods to the repository.
+
+## Useful links
+
+- **Problems and ideas:** write them on [GitHub Issues](https://github.com/XSpettro101X/ScribeX101/issues). A free GitHub account is needed. For a problem, say which game and which version of ScribeX101 you use, and what you were doing.
+- **Latest version:** [releases](https://github.com/XSpettro101X/ScribeX101/releases/latest).
+- **Donations:** if ScribeX101 is useful to you, you can support it on [Ko-fi](https://ko-fi.com/xspettro101x). The program is free: donations are voluntary and unlock nothing.
+
+In the program, these links are in **Help › Useful links**.
 
 ## Licence and credits
 

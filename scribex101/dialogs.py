@@ -347,8 +347,10 @@ class AssistantsDialog(ToolDialog):
             self.allow_box.setChecked(True)
             os.startfile(f)
             self.result_label.setText(T("mcp_desk_done"))
-        except OSError:  # no program opens .mcpb files: Claude is not installed
+        except OSError:  # Claude is not installed, or its Store package does not open .mcpb files
             self.result_label.setText(T("mcp_desk_none", file=f))
+            if os.path.isfile(f):
+                subprocess.Popen('explorer.exe /select,"%s"' % os.path.normpath(f))
 
     def _copy_tunnel(self):
         QGuiApplication.clipboard().setText(assistant.tunnel_command())

@@ -8,6 +8,8 @@ from . import VERSION
 
 REPOSITORY = "XSpettro101X/ScribeX101"
 RELEASES_PAGE = "https://github.com/%s/releases/latest" % REPOSITORY
+LINKS = {"url_report": "https://github.com/%s/issues" % REPOSITORY, "url_page": "https://github.com/%s" % REPOSITORY,
+         "url_kofi": "https://ko-fi.com/xspettro101x"}
 
 
 def _numbers(v):

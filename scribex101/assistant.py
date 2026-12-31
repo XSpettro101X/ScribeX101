@@ -730,7 +730,7 @@ def build_claude_extension(path, icon=None):
     """The .mcpb extension for the Claude app: a small launcher that calls this program."""
     m = {"manifest_version": "0.3", "name": SERVER_NAME, "display_name": "ScribeX101", "version": VERSION,
          "description": "Translate Fallout, Skyrim and Starfield mods in the open ScribeX101 window.",
-         "author": {"name": "ScribeX101"},
+         "author": {"name": "XSpettro101X", "url": "https://github.com/XSpettro101X/ScribeX101"},
          "server": {"type": "node", "entry_point": "server/index.js",
                     "mcp_config": {"command": "node", "args": ["${__dirname}/server/index.js"], "env": {}}},
          "tools": [{"name": x["name"], "description": x["description"]} for x in mcp.TOOLS],

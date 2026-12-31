@@ -154,10 +154,10 @@ _ICONS = {
     "up": '<path d="m7 14 5-5 5 5"/>',
     "plugin": '<path d="M9 15l6-6M10.5 7.5l2-2a4.2 4.2 0 0 1 6 6l-2 2M13.5 16.5l-2 2a4.2 4.2 0 0 1-6-6l2-2"/>',
 }
-LOGO = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#2f63e0"/>
-<path d="M13 16h24a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4H25l-8 7v-7h-4a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z" fill="#fff"/>
-<path d="M45 27h6a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4h-3v7l-8-7H30a4 4 0 0 1-4-4v-2h12a8 8 0 0 0 7-8z" fill="#a9c4ff"/>
-<path d="M17 23h16M17 30h10" stroke="#2f63e0" stroke-width="3.4" stroke-linecap="round"/></svg>'''
+LOGO = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#2a3d6b"/>
+<g transform="translate(-1 1) rotate(45 32 32)"><path d="M23 7h18v6H23zM32 58C29 47 16 41 16 30c0-5 4.5-9 5.5-13.5H32z" fill="#f6edda"/>
+<path d="M32 58c3-11 16-17 16-28 0-5-4.5-9-5.5-13.500H32z" fill="#e6b04a"/>
+<path d="M32 50V32" stroke="#2a3d6b" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="30" r="4.4" fill="#2a3d6b"/></g></svg>'''
 
 
 def _render(svg, side):

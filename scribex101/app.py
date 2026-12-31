@@ -707,6 +707,10 @@ class MainWindow(QMainWindow):
         action(m, "theme_toggle", lambda: self.apply_theme(True), "Ctrl+T", False)
         m = menu("m_help")
         action(m, "guide", self.show_guide, "F1", False)
+        links = self.links_menu = m.addMenu("")
+        self.bind_text(lambda: links.setTitle(T("links")))
+        for k, url in updates.LINKS.items():
+            action(links, k, lambda url=url: QDesktopServices.openUrl(QUrl(url)), None, False)
         action(m, "about", self.show_about, None, False)
         for n in range(9):
             x = QAction(self)
