@@ -1,5 +1,7 @@
 # ScribeX101
 
+**English** · [Italiano](README.it.md)
+
 **One Windows program to translate Bethesda game mods and build them.** Open a mod or an existing translation, work in a table with colours and filters like the ones in EET4, get help from databases and automatic tools, then write a translated copy of the mod.
 
 It reads and writes the files of both EET4 (ESP-ESM Translator) and xTranslator, so you can keep your old work and your databases.
